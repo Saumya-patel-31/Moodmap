@@ -1,5 +1,4 @@
 # MoodMap — Emotion-Aware Study Planner
-### Bitcamp 2026 · General Track
 
 MoodMap watches for signs of fatigue, stress, and distraction using your webcam and typing rhythm, then dynamically adjusts your study schedule — all processed 100% locally in your browser.
 
