@@ -1,0 +1,166 @@
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f9f9f8;
+  --surface:   #ffffff;
+  --border:    rgba(0,0,0,0.10);
+  --border-md: rgba(0,0,0,0.18);
+  --text:      #1a1a18;
+  --text-2:    #5a5a56;
+  --text-3:    #9a9a94;
+  --teal:      #1D9E75;
+  --teal-bg:   #E1F5EE;
+  --amber:     #BA7517;
+  --amber-bg:  #FAEEDA;
+  --red:       #E24B4A;
+  --red-bg:    #FCEBEB;
+  --blue:      #185FA5;
+  --blue-bg:   #E6F1FB;
+  --purple:    #534AB7;
+  --purple-bg: #EEEDFE;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #1a1a18;
+    --surface:   #242422;
+    --border:    rgba(255,255,255,0.10);
+    --border-md: rgba(255,255,255,0.18);
+    --text:      #e8e8e2;
+    --text-2:    #9a9a94;
+    --text-3:    #5a5a56;
+    --teal-bg:   #04342C;
+    --amber-bg:  #412402;
+    --red-bg:    #501313;
+    --blue-bg:   #042C53;
+    --purple-bg: #26215C;
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+}
+
+/* ── Buttons ── */
+button {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 7px 16px;
+  border-radius: var(--radius-sm);
+  border: 0.5px solid var(--border-md);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+button:hover  { background: var(--border); }
+button:active { transform: scale(0.98); }
+
+button.primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+button.primary:hover { opacity: 0.88; }
+
+button.danger {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+/* ── Form inputs ── */
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 0.5px solid var(--border-md);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px var(--purple-bg);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-md);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--text);
+  cursor: pointer;
+  border: none;
+}
+
+/* ── Badges ── */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.badge-active  { background: var(--blue-bg);   color: var(--blue); }
+.badge-next    { background: var(--border);     color: var(--text-2); }
+.badge-light   { background: var(--teal-bg);    color: var(--teal); }
+.badge-later   { background: var(--border);     color: var(--text-3); }
+.badge-moved   { background: var(--amber-bg);   color: var(--amber); }
+.badge-warn    { background: var(--amber-bg);   color: var(--amber); }
+.badge-danger  { background: var(--red-bg);     color: var(--red); }
+
+/* ── Utility ── */
+.label  { font-size: 12px; color: var(--text-3); margin-bottom: 4px; }
+.muted  { color: var(--text-2); }
+.small  { font-size: 12px; }
+.gap-8  { gap: 8px; }
+.gap-12 { gap: 12px; }
+.flex   { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.w-full { width: 100%; }
+
+/* ── Bar component ── */
+.bar-bg  { background: var(--border); border-radius: 3px; height: 5px; overflow: hidden; margin-top: 5px; }
+.bar-fill { height: 5px; border-radius: 3px; transition: width 0.8s ease, background 0.5s ease; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 3px; }

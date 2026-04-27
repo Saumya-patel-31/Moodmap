@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoodMap — Emotion-Aware Study Planner</title>
+    <meta name="description" content="Your study session adapts to how you feel. MoodMap tracks focus, stress, and fatigue in real time — all processed locally in your browser." />
+    <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin" />
+    <meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/face-api-models/tiny_face_detector_model-weights_manifest.json" as="fetch" crossorigin />
+    <link rel="preload" href="/face-api-models/face_landmark_68_model-weights_manifest.json" as="fetch" crossorigin />
+    <link rel="preload" href="/face-api-models/face_expression_model-weights_manifest.json" as="fetch" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
